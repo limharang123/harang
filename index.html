@@ -7,6 +7,9 @@
 <title>임하랑 포트폴리오</title>
 <link rel="icon" href="assets/doongae-heart.png">
 <meta name="description" content="스크롤을 멈추게 하는 콘텐츠를 만드는 임하랑의 포트폴리오">
+<meta property="og:title" content="임하랑 포트폴리오 · 콘텐츠 마케터">
+<meta property="og:description" content="릴스 누적 조회 7,100만+, 100만 조회 돌파 26편. 기획부터 제작·운영까지 혼자 하는 콘텐츠 마케터 임하랑입니다.">
+<meta property="og:type" content="website">
 <style>
   @font-face { font-family: "Pretendard"; src: url("assets/fonts/Pretendard-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   @font-face { font-family: "Pretendard"; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
@@ -104,6 +107,11 @@
     transform-origin: left center;
   }
 
+  .hero-proof { display: flex; flex-wrap: wrap; gap: 8px 10px; list-style: none; padding: 0; margin: 22px 0 26px; }
+  .hero-proof li { font-size: 14px; font-weight: 600; padding: 7px 13px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; }
+  .hero-proof b { font-weight: 800; }
+  .contact-tel { display: inline-block; margin: 10px 0 18px; font-size: 24px; font-weight: 800; color: var(--ink); letter-spacing: 0.01em; text-decoration: underline; text-underline-offset: 4px; }
+  .contact-sub { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--ink); }
   .hero-sub {
     font-size: 19px; color: var(--ink-soft); margin: 0 0 36px; max-width: 34em;
     word-break: keep-all;
@@ -178,8 +186,8 @@
 
   .board {
     display: grid; gap: 64px 24px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-areas: "toon toon toon" "collab collab collab" "shorts blog auto";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "toon toon" "collab collab" "shorts blog";
   }
   .cell {
     border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow);
@@ -398,6 +406,7 @@
     font-family: "GmarketSans", sans-serif; font-weight: 700; color: var(--ink);
     font-size: clamp(18px, 6.8cqi, 54px); letter-spacing: -0.02em; line-height: 1.2; max-width: 100%;
   }
+  .email-copy.tel-copy { font-size: clamp(18px, 3.6cqi, 30px); margin-top: -8px; }
   .email-copy-addr { overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
   .email-copy-hint { display: block; font-family: "Pretendard", sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; margin-top: 10px; color: var(--ink); }
   .email-copy:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 6px; }
@@ -439,13 +448,13 @@
   }
 
   @media (max-width: 1000px) {
-    .board { grid-template-columns: 1fr; grid-template-areas: "toon" "collab" "shorts" "blog" "auto"; }
+    .board { grid-template-columns: 1fr; grid-template-areas: "toon" "collab" "shorts" "blog"; }
     .cell-auto { grid-area: auto; }
     .cell-head { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
     .work { padding: 64px 0 88px; }
-    .board { grid-template-columns: 1fr; grid-template-areas: "toon" "collab" "shorts" "blog" "auto"; }
+    .board { grid-template-columns: 1fr; grid-template-areas: "toon" "collab" "shorts" "blog"; }
     .cell { padding: 24px; }
     .reel { flex-basis: 128px; }
     .reel-sq { flex-basis: 154px; }
@@ -537,16 +546,17 @@
   .hero > .wrap { position: relative; z-index: 2; }
   .feed {
     position: absolute; inset: -12% -6% -12% 34%; z-index: 0;
-    display: flex; gap: 16px; transform: rotate(-7deg);
+    display: flex; gap: 16px; transform: rotate(-7deg); align-items: flex-start;
   }
-  .feed-col { flex: 0 0 150px; display: flex; flex-direction: column; gap: 16px; will-change: transform; }
+  .feed { backface-visibility: hidden; }
+  .feed-col { padding-bottom: 16px; flex: 0 0 150px; display: flex; flex-direction: column; gap: 16px; will-change: transform; }
   .feed-col img {
     width: 150px; aspect-ratio: 9 / 16; object-fit: cover; display: block;
     border: 2px solid var(--ink); border-radius: var(--radius); background: var(--ink);
   }
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 46%, color-mix(in srgb, var(--bg) 55%, transparent) 62%, transparent 82%);
+    background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 46%, color-mix(in srgb, var(--bg) 84%, transparent) 62%, color-mix(in srgb, var(--bg) 84%, transparent) 100%);
   }
   .feed-pause {
     position: absolute; z-index: 1; left: 72%; top: 46%; translate: -50% -50%;
@@ -563,7 +573,7 @@
   /* 인트로 */
   html.intro-on, html.intro-on body { overflow: hidden; }
   .intro { position: fixed; inset: 0; z-index: 100; background: var(--bg); overflow: hidden; display: grid; place-items: center; }
-  .intro-feed { position: absolute; inset: -20% -10%; display: flex; gap: 16px; justify-content: center; transform: rotate(-7deg); }
+  .intro-feed { position: absolute; inset: -20% -10%; display: flex; gap: 16px; justify-content: center; align-items: flex-start; transform: rotate(-7deg); }
   .intro::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgb(248 250 252 / 0.92) 0, rgb(248 250 252 / 0.55) 22%, transparent 48%); pointer-events: none; }
   .intro-heart {
     position: relative; z-index: 2; width: 132px; height: 132px; border-radius: 50%;
@@ -637,26 +647,26 @@
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 60 8, 120 15, 180 10 S 270 9, 297 11' fill='none' stroke='%234CC9F0' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M12 16 C 90 13, 170 17, 240 14' fill='none' stroke='%234CC9F0' stroke-width='7' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   }
 
-  /* 첫 화면: 휴대폰 화면 속 피드 + 튀어나오는 프로필 사진 */
-  .portrait-area { width: 340px; height: 560px; }
+  /* 첫 화면: 넓은 화면(피드 창) + 튀어나오는 프로필 사진 */
+  .portrait-area { width: min(100%, 560px); height: 470px; }
   .phone {
     position: absolute; left: 50%; bottom: 0; translate: -50% 0; z-index: 1;
-    width: 260px; height: 520px; padding: 10px; box-sizing: border-box;
-    background: var(--ink); border: 2px solid var(--ink); border-radius: 44px; box-shadow: 8px 8px 0 rgb(20 33 61 / 0.25);
-    transform: rotate(3deg);
+    width: 300px; height: 300px; padding: 0; box-sizing: border-box;
+    background: #fff; border: 0; border-radius: 50%; box-shadow: 0 10px 30px rgb(20 33 61 / 0.18);
+    transform: none;
   }
-  .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: var(--bg); }
-  .phone-notch { position: absolute; top: 18px; left: 50%; translate: -50% 0; width: 76px; height: 20px; border-radius: var(--pill); background: var(--ink); }
-  .phone-post {
-    position: absolute; left: 14px; right: 14px; bottom: 22px; height: 46%;
-    background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow);
-  }
+  .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #fff; }
+  .wide-feed { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; height: 100%; padding: 8px; box-sizing: border-box; }
+  .wide-feed img { width: 100%; height: 100%; object-fit: cover; display: block; border: 2px solid var(--ink); border-radius: 12px; box-sizing: border-box; }
   .pop-photo {
-    position: absolute; left: 50%; bottom: 34px; translate: -50% 0; z-index: 2;
-    width: 220px; height: 420px; display: flex; align-items: flex-end; justify-content: center;
-    transform: rotate(3deg); pointer-events: none;
+    position: absolute; left: 50%; bottom: 0; translate: -50% 0; z-index: 2;
+    width: 300px; height: 400px; --r: 150px;
+    -webkit-mask: radial-gradient(circle var(--r) at 50% calc(100% - var(--r)), #000 calc(100% - 1px), transparent 100%), linear-gradient(#000, #000) top / 100% calc(100% - var(--r)) no-repeat;
+    mask: radial-gradient(circle var(--r) at 50% calc(100% - var(--r)), #000 calc(100% - 1px), transparent 100%), linear-gradient(#000, #000) top / 100% calc(100% - var(--r)) no-repeat;
+    display: flex; align-items: flex-end; justify-content: center;
+    transform: none; pointer-events: none;
   }
-  .pop-photo img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; display: block; filter: drop-shadow(4px 4px 0 rgb(20 33 61 / 0.25)); }
+  .pop-photo img { width: 112%; max-width: none; height: auto; object-fit: contain; object-position: bottom; display: block; }
   .pop-photo .photo-slot {
     width: 100%; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
     border: 2px dashed var(--ink-soft); border-radius: 110px 110px var(--radius) var(--radius); background: rgb(255 255 255 / 0.7);
@@ -667,10 +677,12 @@
     @keyframes popOut { from { translate: -50% 40px; opacity: 0; } to { translate: -50% 0; opacity: 1; } }
   }
   @media (max-width: 480px) {
-    .portrait-area { width: 280px; height: 460px; }
-    .phone { width: 214px; height: 428px; border-radius: 38px; }
-    .phone-screen { border-radius: 28px; }
-    .pop-photo { width: 180px; height: 344px; bottom: 28px; }
+    .portrait-area { width: 100%; max-width: 340px; height: 330px; }
+    .phone { width: 210px; height: 210px; border-radius: 50%; padding: 0; }
+    .phone-screen { border-radius: 50%; }
+    .wide-feed { gap: 5px; padding: 5px; }
+    .wide-feed img { border-radius: 8px; }
+    .pop-photo { width: 210px; height: 280px; --r: 105px; bottom: 0; }
   }
 
   /* 둥개툰 칸: 옅은 디지털 무늬 */
@@ -684,6 +696,7 @@
   .bm-ig { background: linear-gradient(90deg, #f58529, #dd2a7b 55%, #8134af); }
   .bm-kr { background: #D9480F; }
   .bm-nv { background: #00874A; }
+  .bm-ai { background: #14213D; }
 
   /* AI 채널 카드: 위에 가게 사진, 아래에 숏폼 썸네일. 한 장처럼 같이 넘어감 */
   .duo {
@@ -731,9 +744,28 @@
       transition-duration: 0.01ms !important; scroll-behavior: auto !important;
     }
   }
-</style>
-<style>
-.hero > .wrap { grid-template-columns: minmax(0, 1fr); }
+
+  .cell-vid{background:var(--surface)}
+  .cell-vid h3{font-size:22px}
+  .vitem{flex:0 0 176px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center}
+  .vitem .vreel{flex:none;width:100%;cursor:pointer;transform:rotate(-1.2deg)}
+  .vitem:nth-child(even) .vreel{transform:rotate(1.2deg)}
+  @media (hover:hover) and (pointer:fine){.vitem .vreel:hover{transform:rotate(0deg) translateY(-6px)}}
+  .vreel img{position:absolute;inset:0}
+  .vreel .vplay{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center}
+  .vreel .vplay::after{content:"";border-left:13px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+  .vcap{margin-top:12px;text-align:center;font-weight:800;font-size:14px;line-height:1.35;color:var(--ink);word-break:keep-all;padding:0 4px}
+  .vcap span{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--ink-soft)}
+  .vm{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(10,16,30,.88);padding:16px}
+  .vm.open{display:flex}
+  .vm-box{position:relative;height:min(92vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;max-width:100%;background:#000;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .vm-box video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+  .vm-box.land{height:auto;width:min(92vw,calc(86vh*16/9));aspect-ratio:16/9}
+  .vm-close{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);font-size:22px;font-weight:800;line-height:1;cursor:pointer}
+  .vm-cap{position:absolute;left:0;right:0;top:0;padding:14px 60px 28px 16px;background:linear-gradient(#000a,transparent);color:#fff;font-weight:800;font-size:15px;pointer-events:none;z-index:1}
+  .vids{padding-top:56px}
+  .auto-wrap{margin-top:64px}
+  .auto-wrap .cell-auto{display:flex}
 </style>
 </head>
 <body>
@@ -750,6 +782,7 @@
     <a class="nav-name" href="#top">임하랑 <span class="nav-sub">포트폴리오</span></a>
     <ul>
       <li><a href="#work">작업</a></li>
+      <li><a href="#videos">영상</a></li>
       <li><a href="#how">도구</a></li>
       <li><a href="#history">이력</a></li>
       <li><a href="#contact">연락</a></li>
@@ -765,8 +798,8 @@
         <p class="hero-name rise" style="--i:0">
           <strong>임하랑</strong><span>林河郞</span><span class="en">LIM HA RANG</span>
         </p>
-        <h1 class="rise" style="--i:1">스크롤을 <span class="mark">멈추게 하는</span><br>콘텐츠를 만들어요.</h1>
-        <p class="hero-sub rise" style="--i:2">누가 볼지 먼저 정하고, 기획하고, 제작해요.<br>진심을 담아, 끝까지 보게 만드는 마케터가 되겠습니다.</p>
+        <h1 class="rise" style="--i:1">스크롤을 <span class="mark">멈추게 하는</span><br>콘텐츠를 만듭니다.</h1>
+        <p class="hero-sub rise" style="--i:2">결과로 가장 먼저 증명하는<br>콘텐츠 제작자이자 마케터입니다.</p>
         <div class="ctas rise" style="--i:3">
           <a class="btn btn-primary" href="#work">작업 보기
             <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg>
@@ -775,7 +808,14 @@
         </div>
       </div>
 
-
+      <div class="portrait-area rise" style="--i:2">
+        <div class="phone">
+          <div class="phone-screen"></div>
+        </div>
+        <div class="pop-photo">
+          <img src="assets/profile-cutout.png" alt="임하랑 프로필 사진" width="640" height="904" decoding="async">
+        </div>
+      </div>
     </div>
   </section>
 
@@ -794,10 +834,10 @@
               <a class="chip-link" href="https://www.instagram.com/doongaetoon/" target="_blank" rel="noopener">인스타그램 @doongaetoon</a>
             </div>
             <dl class="stats stats-grid">
-              <div><dt>릴스 누적 조회</dt><dd>6,700만+</dd></div>
-              <div><dt>최고 조회</dt><dd>816.1만</dd></div>
-              <div><dt>100만 넘은 릴스</dt><dd>25편</dd></div>
-              <div><dt>팔로워</dt><dd>3,918</dd></div>
+              <div><dt>릴스 누적 조회</dt><dd>7,100만+</dd></div>
+              <div><dt>최고 조회</dt><dd>844.3만</dd></div>
+              <div><dt>100만 넘은 릴스</dt><dd>26편</dd></div>
+              <div><dt>팔로워</dt><dd>8,252</dd></div>
             </dl>
             <p class="why"><b>잘 된 편들의 공통점</b> 첫 장에 상황 한 줄로 궁금하게 만들고, 1·2·3편 연재로 다음 편을 기다리게 하고, 군대 다녀온 사람이라면 아는 장면을 골라요.</p>
           </div>
@@ -805,68 +845,72 @@
             <button class="rail-btn prev" type="button" aria-label="둥개툰 인기 릴스 이전">&larr;</button>
             <div class="rail" role="group" aria-label="둥개툰 인기 릴스 넘겨보기">
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DSou-hwAeJl/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DSou-hwAeJl.jpg" alt="둥개툰 릴스, 조회 816.1만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 816.1만</span>
+                <img src="assets/reels/doong-DSou-hwAeJl.jpg" alt="둥개툰 릴스, 조회 844.3만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 844.3만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DT_-ARUgQI8/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DT_-ARUgQI8.jpg" alt="둥개툰 릴스, 조회 514.6만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 514.6만</span>
+                <img src="assets/reels/doong-DT_-ARUgQI8.jpg" alt="둥개툰 릴스, 조회 515.5만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 515.5만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DVawzepAd1H/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DVawzepAd1H.jpg" alt="둥개툰 릴스, 조회 249.2만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 249.2만</span>
+                <img src="assets/reels/doong-DVawzepAd1H.jpg" alt="둥개툰 릴스, 조회 249.8만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 249.8만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DSomwSCgfP6/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DSomwSCgfP6.jpg" alt="둥개툰 릴스, 조회 236.9만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 236.9만</span>
+                <img src="assets/reels/doong-DSomwSCgfP6.jpg" alt="둥개툰 릴스, 조회 237.2만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 237.2만</span>
+              </a>
+              <a class="reel" href="https://www.instagram.com/doongaetoon/reel/De3iwLUBwfk/" target="_blank" rel="noopener">
+                <img src="assets/reels/doong-De3iwLUBwfk.jpg" alt="둥개툰 릴스, 조회 232.3만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 232.3만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DUAtBSogV4Z/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DUAtBSogV4Z.jpg" alt="둥개툰 릴스, 조회 221.7만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 221.7만</span>
+                <img src="assets/reels/doong-DUAtBSogV4Z.jpg" alt="둥개툰 릴스, 조회 222.8만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 222.8만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DXTCifTAdC3/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DXTCifTAdC3.jpg" alt="둥개툰 릴스, 조회 217.6만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 217.6만</span>
+                <img src="assets/reels/doong-DXTCifTAdC3.jpg" alt="둥개툰 릴스, 조회 218.2만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 218.2만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DXeN500gS5W/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DXeN500gS5W.jpg" alt="둥개툰 릴스, 조회 198.2만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 198.2만</span>
+                <img src="assets/reels/doong-DXeN500gS5W.jpg" alt="둥개툰 릴스, 조회 198.9만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 198.9만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DSZJS7CAaVy/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DSZJS7CAaVy.jpg" alt="둥개툰 릴스, 조회 167.8만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 167.8만</span>
+                <img src="assets/reels/doong-DSZJS7CAaVy.jpg" alt="둥개툰 릴스, 조회 168.1만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 168.1만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DVTNzwCAfWO/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DVTNzwCAfWO.jpg" alt="둥개툰 릴스, 조회 156.3만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 156.3만</span>
+                <img src="assets/reels/doong-DVTNzwCAfWO.jpg" alt="둥개툰 릴스, 조회 156.6만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 156.6만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DTCjeG4gaxE/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DTCjeG4gaxE.jpg" alt="둥개툰 릴스, 조회 153.4만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 153.4만</span>
-              </a>
-              <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DSriIzqgVFv/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DSriIzqgVFv.jpg" alt="둥개툰 릴스, 조회 152.6만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 152.6만</span>
+                <img src="assets/reels/doong-DTCjeG4gaxE.jpg" alt="둥개툰 릴스, 조회 153.7만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 153.7만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DTpPWQVAeWh/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DTpPWQVAeWh.jpg" alt="둥개툰 릴스, 조회 152.5만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 152.5만</span>
+                <img src="assets/reels/doong-DTpPWQVAeWh.jpg" alt="둥개툰 릴스, 조회 152.9만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 152.9만</span>
+              </a>
+              <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DSriIzqgVFv/" target="_blank" rel="noopener">
+                <img src="assets/reels/doong-DSriIzqgVFv.jpg" alt="둥개툰 릴스, 조회 152.8만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 152.8만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DTNPlJEgcjt/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DTNPlJEgcjt.jpg" alt="둥개툰 릴스, 조회 147.6만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 147.6만</span>
+                <img src="assets/reels/doong-DTNPlJEgcjt.jpg" alt="둥개툰 릴스, 조회 147.9만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 147.9만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DSZN9aygblP/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DSZN9aygblP.jpg" alt="둥개툰 릴스, 조회 145.7만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 145.7만</span>
+                <img src="assets/reels/doong-DSZN9aygblP.jpg" alt="둥개툰 릴스, 조회 146만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 146만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DSrmg2ogfdV/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DSrmg2ogfdV.jpg" alt="둥개툰 릴스, 조회 132.4만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 132.4만</span>
+                <img src="assets/reels/doong-DSrmg2ogfdV.jpg" alt="둥개툰 릴스, 조회 132.6만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 132.6만</span>
               </a>
               <a class="reel" href="https://www.instagram.com/doongaetoon/reel/DScas1NAWfN/" target="_blank" rel="noopener">
-                <img src="assets/reels/doong-DScas1NAWfN.jpg" alt="둥개툰 릴스, 조회 131.3만" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">조회 131.3만</span>
+                <img src="assets/reels/doong-DScas1NAWfN.jpg" alt="둥개툰 릴스, 조회 131.5만" width="360" height="640" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">조회 131.5만</span>
               </a>
             </div>
             <button class="rail-btn next" type="button" aria-label="둥개툰 인기 릴스 다음">&rarr;</button>
@@ -906,7 +950,7 @@
           <span class="collab-small"><i>공유 78</i><i>저장 44</i><i>프로필 방문 146</i></span>
             </a>
           </div>
-          <p class="collab-src">숫자는 인스타그램 인사이트 기준 (2026.10.05)</p>
+          <p class="collab-src">협업 지표는 인스타그램 인사이트 2026.10.05 기준이에요.</p>
         </div>
 
         <!-- 숏폼 -->
@@ -973,11 +1017,59 @@
         <!-- 블로그 -->
         <article class="cell cell-blog reveal">
           <div class="bookmarks" role="group" aria-label="올리는 곳"><span class="bm bm-nv"><img src="assets/icons/naver-white.svg" alt="">블로그</span></div>
-          <h3>인천 맛집·카페 소개하는 <span class="hl">블로그</span></h3>
-          <p>하랑따랑에서 리뷰로 소문난 곳을 모니터링해 하루 한 편 소개해요.</p>
+          <h3>지역 맛집·카페와 제품 체험단 리뷰를 쓰는 <span class="hl">블로그</span></h3>
+          <p>인천에서 시작해 지역을 넓혀 가며 리뷰로 소문난 맛집·카페를 소개하고, 제품 체험단 후기도 12편 함께 썼어요.</p>
           <div class="rail-wrap">
             <button class="rail-btn prev" type="button" aria-label="블로그 글 이전">&larr;</button>
             <div class="rail" role="group" aria-label="블로그 글 넘겨보기">
+              <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224494696209" target="_blank" rel="noopener">
+                <img src="assets/blog/review-224494696209.jpg" alt="하랑따랑 블로그 체험단 후기, 르비앙 네이처 삼백초" width="480" height="480" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">르비앙 삼백초</span>
+              </a>
+              <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224494636089" target="_blank" rel="noopener">
+                <img src="assets/blog/review-224494636089.jpg" alt="하랑따랑 블로그 체험단 후기, 강릉은정한과 정담화" width="480" height="480" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">강릉은정한과</span>
+              </a>
+              <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224492093549" target="_blank" rel="noopener">
+                <img src="assets/blog/review-224492093549.jpg" alt="하랑따랑 블로그 체험단 후기, 알루엔 알부민" width="480" height="480" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">알루엔 알부민</span>
+              </a>
+              <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224492086743" target="_blank" rel="noopener">
+                <img src="assets/blog/review-224492086743.jpg" alt="하랑따랑 블로그 체험단 후기, 올록담 올리락토D" width="480" height="480" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">올록담 올리락토D</span>
+              </a>
+              <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224479574759" target="_blank" rel="noopener">
+                <img src="assets/blog/review-224479574759.jpg" alt="하랑따랑 블로그 체험단 후기, 디럭스킨 버블팩" width="480" height="480" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">디럭스킨 버블팩</span>
+              </a>
+              <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224478825110" target="_blank" rel="noopener">
+                <img src="assets/blog/review-224478825110.jpg" alt="하랑따랑 블로그 체험단 후기, 스킨구하리 PDRN 크림" width="480" height="480" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">스킨구하리 PDRN</span>
+              </a>
+              <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224473320563" target="_blank" rel="noopener">
+                <img src="assets/blog/review-224473320563.jpg" alt="하랑따랑 블로그 체험단 후기, 모스스토리 시그니처 세트" width="480" height="480" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">모스스토리</span>
+              </a>
+              <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224470955108" target="_blank" rel="noopener">
+                <img src="assets/blog/review-224470955108.jpg" alt="하랑따랑 블로그 체험단 후기, 오로라글로벌렌즈 위시드 클리어" width="480" height="480" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">오로라글로벌렌즈</span>
+              </a>
+              <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224470950900" target="_blank" rel="noopener">
+                <img src="assets/blog/review-224470950900.jpg" alt="하랑따랑 블로그 체험단 후기, 필루미온 채우장 차전자피" width="480" height="480" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">필루미온</span>
+              </a>
+              <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224468104893" target="_blank" rel="noopener">
+                <img src="assets/blog/review-224468104893.jpg" alt="하랑따랑 블로그 체험단 후기, 대한살림 곰팡이제거제" width="480" height="480" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">대한살림 곰팡이제거제</span>
+              </a>
+              <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224466486919" target="_blank" rel="noopener">
+                <img src="assets/blog/review-224466486919.jpg" alt="하랑따랑 블로그 체험단 후기, 골든하베스트 조은비" width="480" height="480" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">골든하베스트</span>
+              </a>
+              <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224464698160" target="_blank" rel="noopener">
+                <img src="assets/blog/review-224464698160.jpg" alt="하랑따랑 블로그 체험단 후기, 클리오네 눈썹염색약" width="480" height="480" loading="lazy" draggable="false">
+                <span class="reel-tag" aria-hidden="true">클리오네 염색약</span>
+              </a>
               <a class="reel reel-sq" href="https://blog.naver.com/dundog00/224431186745" target="_blank" rel="noopener">
                 <img src="assets/blog/blog-224431186745.jpg" alt="하랑따랑 블로그 대표 사진, 영종도 카페림" width="480" height="480" loading="lazy" draggable="false">
               </a>
@@ -1016,62 +1108,69 @@
           </div>
         </article>
 
-        <!-- 자동 영상화 -->
-        <article class="cell cell-auto reveal">
-          <div class="bookmarks" role="group" aria-label="올리는 곳"><span class="bm bm-nv"><img src="assets/icons/naver-white.svg" alt="">클립</span><span class="bm bm-kr"><img class="inv" src="assets/icons/carrot.svg" alt="">당근</span></div>
-          <h3>블로그 내용을 자동으로 영상화</h3>
-          <p>블로그 글 한 편이 끝나면 같은 가게로 30초 세로 영상까지 만들어요.</p>
-          <div class="rail-wrap">
-            <button class="rail-btn prev" type="button" aria-label="30초 숏폼 이전">&larr;</button>
-            <div class="rail" role="group" aria-label="30초 숏폼 넘겨보기">
-              <a class="reel" href="https://blog.naver.com/dundog00/224431186745" target="_blank" rel="noopener">
-                <img src="assets/clips/clip-224431186745.jpg" alt="영종도 카페림 30초 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">▶ 30초</span>
-              </a>
-              <a class="reel" href="https://blog.naver.com/dundog00/224430340480" target="_blank" rel="noopener">
-                <img src="assets/clips/clip-224430340480.jpg" alt="송도 키세츠 30초 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">▶ 30초</span>
-              </a>
-              <a class="reel" href="https://blog.naver.com/dundog00/224429696044" target="_blank" rel="noopener">
-                <img src="assets/clips/clip-224429696044.jpg" alt="청라 준식당 30초 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">▶ 30초</span>
-              </a>
-              <a class="reel" href="https://blog.naver.com/dundog00/224429693309" target="_blank" rel="noopener">
-                <img src="assets/clips/clip-224429693309.jpg" alt="장수동 소슬재 30초 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">▶ 30초</span>
-              </a>
-              <a class="reel" href="https://blog.naver.com/dundog00/224424601605" target="_blank" rel="noopener">
-                <img src="assets/clips/clip-224424601605.jpg" alt="주안 신카츠 30초 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">▶ 30초</span>
-              </a>
-              <a class="reel" href="https://blog.naver.com/dundog00/224423952750" target="_blank" rel="noopener">
-                <img src="assets/clips/clip-224423952750.jpg" alt="부평 해민면옥 30초 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">▶ 30초</span>
-              </a>
-              <a class="reel" href="https://blog.naver.com/dundog00/224423953195" target="_blank" rel="noopener">
-                <img src="assets/clips/clip-224423953195.jpg" alt="부평 묵음 15초 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">▶ 15초</span>
-              </a>
-              <a class="reel" href="https://blog.naver.com/dundog00/224423952570" target="_blank" rel="noopener">
-                <img src="assets/clips/clip-224423952570.jpg" alt="작전 트럭삼촌 30초 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">▶ 30초</span>
-              </a>
-              <a class="reel" href="https://blog.naver.com/dundog00/224423116296" target="_blank" rel="noopener">
-                <img src="assets/clips/clip-224423116296.jpg" alt="구월 이요이 30초 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">▶ 30초</span>
-              </a>
-              <a class="reel" href="https://blog.naver.com/dundog00/224423112726" target="_blank" rel="noopener">
-                <img src="assets/clips/clip-224423112726.jpg" alt="구월 일용할양식 30초 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
-                <span class="reel-tag" aria-hidden="true">▶ 30초</span>
-              </a>
-            </div>
-            <button class="rail-btn next" type="button" aria-label="30초 숏폼 다음">&rarr;</button>
-          </div>
-        </article>
       </div>
 
     </div>
   </section>
+
+  <section class="work vids" id="videos">
+    <div class="wrap">
+      <h2 class="sec-title">AI 영상</h2>
+      <article class="cell cell-vid reveal">
+        <h3>공모전 프로젝트</h3>
+        <p>공모전·지자체 프로젝트로 만든 AI 영상이에요. 눌러서 크게 재생해 보세요.</p>
+        <div class="rail-wrap">
+          <button class="rail-btn prev" type="button" aria-label="AI 영상 이전">&larr;</button>
+          <div class="rail" id="vidGrid" role="group" aria-label="AI 영상 넘겨보기"></div>
+          <button class="rail-btn next" type="button" aria-label="AI 영상 다음">&rarr;</button>
+        </div>
+      </article>
+      <div class="auto-wrap">
+        <article class="cell cell-auto reveal">
+          <div class="bookmarks" role="group" aria-label="올리는 곳"><span class="bm bm-nv"><img src="assets/icons/naver-white.svg" alt="">클립</span><span class="bm bm-kr"><img class="inv" src="assets/icons/carrot.svg" alt="">당근</span></div>
+          <h3>블로그 내용을 자동으로 영상화</h3>
+          <p>블로그 글 한 편이 끝나면 같은 가게로 세로 영상까지 만들어요. 지금까지 10편을 만들었어요.</p>
+          <div class="rail-wrap">
+            <button class="rail-btn prev" type="button" aria-label="숏폼 이전">&larr;</button>
+            <div class="rail" role="group" aria-label="숏폼 넘겨보기">
+              <a class="reel" href="https://blog.naver.com/dundog00/224431186745" target="_blank" rel="noopener">
+                <img src="assets/clips/clip-224431186745.jpg" alt="영종도 카페림 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
+              </a>
+              <a class="reel" href="https://blog.naver.com/dundog00/224430340480" target="_blank" rel="noopener">
+                <img src="assets/clips/clip-224430340480.jpg" alt="송도 키세츠 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
+              </a>
+              <a class="reel" href="https://blog.naver.com/dundog00/224429696044" target="_blank" rel="noopener">
+                <img src="assets/clips/clip-224429696044.jpg" alt="청라 준식당 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
+              </a>
+              <a class="reel" href="https://blog.naver.com/dundog00/224429693309" target="_blank" rel="noopener">
+                <img src="assets/clips/clip-224429693309.jpg" alt="장수동 소슬재 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
+              </a>
+              <a class="reel" href="https://blog.naver.com/dundog00/224424601605" target="_blank" rel="noopener">
+                <img src="assets/clips/clip-224424601605.jpg" alt="주안 신카츠 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
+              </a>
+              <a class="reel" href="https://blog.naver.com/dundog00/224423952750" target="_blank" rel="noopener">
+                <img src="assets/clips/clip-224423952750.jpg" alt="부평 해민면옥 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
+              </a>
+              <a class="reel" href="https://blog.naver.com/dundog00/224423953195" target="_blank" rel="noopener">
+                <img src="assets/clips/clip-224423953195.jpg" alt="부평 묵음 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
+              </a>
+              <a class="reel" href="https://blog.naver.com/dundog00/224423952570" target="_blank" rel="noopener">
+                <img src="assets/clips/clip-224423952570.jpg" alt="작전 트럭삼촌 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
+              </a>
+              <a class="reel" href="https://blog.naver.com/dundog00/224423116296" target="_blank" rel="noopener">
+                <img src="assets/clips/clip-224423116296.jpg" alt="구월 이요이 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
+              </a>
+              <a class="reel" href="https://blog.naver.com/dundog00/224423112726" target="_blank" rel="noopener">
+                <img src="assets/clips/clip-224423112726.jpg" alt="구월 일용할양식 숏폼 첫 장면" width="360" height="640" loading="lazy" draggable="false">
+              </a>
+            </div>
+            <button class="rail-btn next" type="button" aria-label="숏폼 다음">&rarr;</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
 
   <section class="how" id="how">
     <div class="wrap">
@@ -1090,8 +1189,8 @@
         </div>
         <div class="tool-card tool-note reveal">
           <h3>정리</h3>
-          <p>자료·메모·문서</p>
-          <ul><li><img src="assets/tools/notion.svg" alt="" width="20" height="20">Notion</li><li><img src="assets/tools/github.svg" alt="" width="20" height="20">GitHub</li><li><img src="assets/tools/app-aside.png" alt="" width="20" height="20">Aside</li><li><img src="assets/tools/app-hwp.png" alt="" width="20" height="20">한글</li><li><img src="assets/tools/app-excel.png" alt="" width="20" height="20">Excel</li><li><img src="assets/tools/app-powerpoint.png" alt="" width="20" height="20">PowerPoint</li></ul>
+          <p>자료·메모·코드</p>
+          <ul><li><img src="assets/tools/notion.svg" alt="" width="20" height="20">Notion</li><li><img src="assets/tools/github.svg" alt="" width="20" height="20">GitHub</li><li><img src="assets/tools/app-aside.png" alt="" width="20" height="20">Aside</li></ul>
         </div>
       </div>
     </div>
@@ -1105,7 +1204,7 @@
           <h3>학력</h3>
           <ul class="hist-list">
             <li><span class="when">2019.02</span><span>인항고등학교 졸업</span></li>
-            <li><span class="when">2023.02</span><span>동양대학교 디자인학부 시각디자인전공 졸업</span></li>
+            <li><span class="when">2024.02</span><span>동양대학교 디자인학부 시각디자인전공 졸업</span></li>
           </ul>
         </div>
         <div class="hist-col reveal">
@@ -1113,6 +1212,13 @@
           <ul class="hist-list">
             <li><span class="when">2024.03</span><span>육군 소대장 (중위 전역, ~2026.06)</span></li>
             <li><span class="when">2024.11</span><span>운전면허 1종</span></li>
+          </ul>
+        </div>
+        <div class="hist-col reveal">
+          <h3>수상</h3>
+          <ul class="hist-list">
+            <li><span class="when">2021.11</span><span>제25회 관악현대미술대전 디자인 부문 특선 — 「바래지지 않을 날의 추억」</span></li>
+            <li><span class="when">2026.10</span><span>「AI로 인권을 말하다」 AI 콘텐츠 공모전 장려상 — 「같은 높이」</span></li>
           </ul>
         </div>
       </div>
@@ -1128,13 +1234,15 @@
         </div>
         <div class="contact-main">
           <h2 class="contact-title">읽어주셔서 감사합니다!</h2>
+          <p class="contact-sub">콘텐츠 마케터 포지션을 찾고 있어요 · 2026.06 육군 중위 전역</p>
           <button class="email-copy" type="button" data-email="limharang123@gmail.com">
             <span class="email-copy-addr">limharang123<wbr>@gmail.com</span>
             <span class="email-copy-hint" aria-live="polite">눌러서 복사</span>
           </button>
-          <div class="ctas">
-            <a class="btn btn-primary" href="assets/lim-harang-contact.vcf" download="임하랑-이메일.vcf">이메일 주소 저장</a>
-          </div>
+          <button class="email-copy tel-copy" type="button" data-email="010-5905-9006" data-done="복사했어요!">
+            <span class="email-copy-addr">010-5905-9006</span>
+            <span class="email-copy-hint" aria-live="polite">눌러서 복사</span>
+          </button>
           <ul class="sns">
             <li><a class="chip-link" href="https://www.instagram.com/doongaetoon/" target="_blank" rel="noopener">둥개툰</a></li>
             <li><a class="chip-link" href="https://www.instagram.com/every_harang/" target="_blank" rel="noopener">맛집 인스타</a></li>
@@ -1148,17 +1256,53 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in"><span><b>임하랑</b> 콘텐츠 마케터</span><a href="mailto:limharang123@gmail.com">limharang123@gmail.com</a><span>숫자는 인스타그램 기준 (2026.10.05)</span><span>© 2026 임하랑</span></div>
+  <div class="wrap foot-in"><span><b>임하랑</b> 콘텐츠 마케터</span><a href="mailto:limharang123@gmail.com">limharang123@gmail.com</a><span>010-5905-9006</span><span>둥개툰 수치 2026.11.30 · 협업 지표 2026.10.05 기준</span><span>© 2026 임하랑</span></div>
 </footer>
 
+<script>
+(function(){
+  // 영상 추가: 아래 목록에 한 줄 추가 (file = assets/video/<file>.mp4 / .jpg)
+  var V=[
+    {f:'chuncheon',t:'춘천? 닭갈비는 시작일 뿐!',m:'춘천MBC AI 영상 공모전'},
+    {f:'busan',t:'명태, 동구를 날다!',m:'부산 동구 AI 숏폼 영상 공모전'},
+    {f:'gwangyang',t:'매화 꽃잎 대소동!',m:'광양시 AI 영상 공모전'},
+    {f:'gyeongsan',t:'경산의 미래, 인터뷰 하다!',m:'경산시 AI 미디어 콘텐츠 공모전'},
+    {f:'maekyung',t:'영애의 품격은 패턴으로 결정된다',m:'매경 AI 광고 공모전 · 키르시홈'},
+    {f:'haeyang',t:'구명조끼는 바다의 안전벨트',m:'해양안전 콘텐츠 공모전'},
+    {f:'gusegun',t:'꺼지지 않는 선행의 온기',m:'구세군 자선냄비 AI 영상 공모전'},
+    {f:'pureal',t:'퓨리얼: 클린 샷',m:'퓨리얼 AI 콘테스트'}
+  ];
+  var g=document.getElementById('vidGrid'); if(!g) return;
+  var M=document.createElement('div'); M.className='vm'; M.innerHTML='<div class="vm-box" role="dialog" aria-modal="true"><div class="vm-cap"></div><button class="vm-close" type="button" aria-label="닫기">&times;</button></div>'; document.body.appendChild(M);
+  var box=M.firstChild, cap=box.querySelector('.vm-cap'), cur=null;
+  function closeV(){ M.classList.remove('open'); if(cur){cur.pause(); cur.remove(); cur=null;} document.body.style.overflow=''; }
+  function openV(v){
+    cap.textContent=v.t; cur=document.createElement('video'); cur.src='assets/video/'+v.f+'.mp4'; cur.poster='assets/video/'+v.f+'.jpg'; cur.controls=true; cur.playsInline=true; cur.autoplay=true; cur.setAttribute('controlslist','nodownload');
+    box.classList.remove('land'); cur.addEventListener('loadedmetadata',function(){ box.classList.toggle('land',cur.videoWidth>cur.videoHeight); }); box.insertBefore(cur,box.firstChild); M.classList.add('open'); document.body.style.overflow='hidden'; cur.play().catch(function(){});
+  }
+  M.addEventListener('click',function(e){ if(e.target===M||e.target.classList.contains('vm-close')) closeV(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&M.classList.contains('open')) closeV(); });
+
+  V.forEach(function(v){
+    var d=document.createElement('div'); d.className='vitem';
+    d.innerHTML='<div class="reel vreel" role="button" tabindex="0" aria-label="'+v.t+' 재생"><img loading="lazy" alt="" width="360" height="640" draggable="false" src="assets/video/'+v.f+'.jpg"><span class="vplay" aria-hidden="true"></span></div><div class="vcap">'+v.t+'<span>'+v.m+'</span></div>';
+    var r=d.firstChild;
+    r.addEventListener('click',function(){ openV(v); });
+    r.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openV(v); } });
+    g.appendChild(d);
+  });
+})();
+</script>
 <script>
 
   // 피드 타일: 영상 썸네일·블로그·맛집 썸네일·그래픽 + 둥개툰(약 30%)
   const FEED = (() => {
     const R = (src) => ({ t: "reel", src }), Q = (src) => ({ t: "sq", src });
-    const shorts = Array.from({ length: 12 }, (_, i) => R(`assets/feed/short-${String(i + 1).padStart(2, "0")}.jpg`));
-    const blogs = Array.from({ length: 18 }, (_, i) => Q(`assets/feed/blog-${String(i + 1).padStart(2, "0")}.jpg`));
-    const thumbs = ["songdo-cafe","wonheung-buffet","korean-bbq","songdo-pizza","sinpo-market","yeongjong-kalguksu"].map(n => R(`assets/feed/thumb-${n}.jpg`));
+    const clipIds = ["224423112726","224423116296","224423952570","224423952750","224423953195","224424601605","224429693309","224429696044","224430340480","224431186745"];
+    const shorts = Array.from({ length: 12 }, (_, i) => R(`assets/feed/short-${String(i + 1).padStart(2, "0")}.jpg`)).concat(clipIds.map(id => R(`assets/clips/clip-${id}.jpg`)));
+    const reviewIds = ["224494696209","224494636089","224492093549","224492086743","224479574759","224478825110","224473320563","224470955108","224470950900","224468104893","224466486919","224464698160"];
+    const blogs = Array.from({ length: 18 }, (_, i) => Q(`assets/feed/blog-${String(i + 1).padStart(2, "0")}.jpg`)).concat(reviewIds.map(id => Q(`assets/blog/review-${id}.jpg`)));
+    const thumbs = ["songdo-cafe","wonheung-buffet","korean-bbq","songdo-pizza","sinpo-market","yeongjong-kalguksu"].map(n => R(`assets/feed/thumb-${n}.jpg`)).concat(["DeF-cz8TO4n","DeF93NrTDSe","DeJMykozKwu","DeJNoaGzY9j","DeJOxkPTGl1","DeJPoxQzEow"].map(id => R(`assets/reels/hot-${id}.jpg`)), ["DdlI9TyTuNP","DdlgWhWT7fa","DdmAc7oTl_m","DdoRr-9zGep","DdoScAOT7Yj"].map(id => R(`assets/reels/every-${id}.jpg`)));
     const toon = ["DSou-hwAeJl","DT_-ARUgQI8","DVawzepAd1H","DSomwSCgfP6","DUAtBSogV4Z","DXTCifTAdC3","DXeN500gS5W","DSZJS7CAaVy","DVTNzwCAfWO","DTCjeG4gaxE","DSriIzqgVFv","DTpPWQVAeWh","DTNPlJEgcjt","DSZN9aygblP","DSrmg2ogfdV","DScas1NAWfN"].map(id => R(`assets/reels/doong-${id}.jpg`))
       .concat([R("assets/feed/toon-splash.jpg"), R("assets/feed/toon-mirror.jpg"), R("assets/reels/doongae-cover-Dc-rMMHhgjM.jpg"), R("assets/reels/vt-cover.jpg"), Q("assets/reels/milli-feed.jpg"), Q("assets/reels/mnd-feed-cut18.png")]);
     // 섞기 (시드 고정이라 매번 같은 배치)
@@ -1176,7 +1320,10 @@
       const anims = [];
       for (let c = 0; c < COLS; c++) {
         const col = document.createElement("div"); col.className = "feed-col";
-        const set = Array.from({ length: PER }, (_, i) => next((i + c * 3) % 4));
+        // 화면이 아무리 커도 아래가 비지 않도록, 한 바퀴 길이가 화면 높이의 1.3배 + 여유보다 길어질 때까지 카드를 채운다
+        const need = innerHeight * 1.3 + 450;
+        const set = []; let h = 0;
+        for (let i = 0; i < PER || h < need; i++) { const d = next((i + c * 3) % 4); set.push(d); h += (d.t === "sq" ? 150 : 267) + 16; }
         [...set, ...set].forEach(d => col.appendChild(tile(d)));
         col.style.marginTop = `${(c % 3) * -70}px`;
         feedEl.appendChild(col);
@@ -1207,7 +1354,12 @@
     const pop = () => {
       const hr = hero.getBoundingClientRect();
       const minX = innerWidth > 860 ? hr.width * 0.5 : 0;
-      const tiles = [...hero.querySelectorAll(".feed .ft")].filter(t => { const r = t.getBoundingClientRect(); return r.left - hr.left > minX && r.right < hr.right && r.top - hr.top > 40 && r.bottom - hr.top < hr.height - 20; });
+      const tiles = [];
+      for (let n = 0; n < 6 && !tiles.length; n++) {
+        const px = hr.left + minX + Math.random() * (hr.width - minX - 40), py = hr.top + 60 + Math.random() * Math.max(40, hr.height - 140);
+        const el = document.elementsFromPoint(px, py).find(e => e.classList && e.classList.contains("ft"));
+        if (el) tiles.push(el);
+      }
       if (tiles.length) {
         const t = tiles[Math.floor(Math.random() * tiles.length)], r = t.getBoundingClientRect();
         const k = kinds[Math.floor(Math.random() * kinds.length)];
@@ -1342,19 +1494,26 @@
     });
   })();
 
-  // 이메일 눌러서 복사 → 둥개 말풍선이 대답
+  // 이메일·전화번호 눌러서 복사 → 둥개 말풍선이 대답
   (() => {
-    const btn = document.querySelector(".email-copy");
-    const hint = btn.querySelector(".email-copy-hint");
     const bubble = document.querySelector(".contact-bubble");
-    let t;
-    btn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(btn.dataset.email); }
-      catch { location.href = "mailto:" + btn.dataset.email; return; }
-      hint.textContent = "복사했어요!";
-      bubble.textContent = "앗, 기대할게요!";
-      clearTimeout(t);
-      t = setTimeout(() => { hint.textContent = "눌러서 복사"; bubble.textContent = "연락 기다리는 중..."; }, 2400);
+    const copyText = async (text) => {
+      try { await navigator.clipboard.writeText(text); return true; } catch {}
+      try {
+        const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+        document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok;
+      } catch { return false; }
+    };
+    document.querySelectorAll(".email-copy").forEach(btn => {
+      const hint = btn.querySelector(".email-copy-hint");
+      let t;
+      btn.addEventListener("click", async () => {
+        const ok = await copyText(btn.dataset.email);
+        hint.textContent = ok ? "복사했어요!" : "길게 눌러 선택해서 복사해 주세요";
+        if (ok && bubble) bubble.textContent = "앗, 기대할게요!";
+        clearTimeout(t);
+        t = setTimeout(() => { hint.textContent = "눌러서 복사"; if (bubble) bubble.textContent = "연락 기다리는 중..."; }, 2400);
+      });
     });
   })();
 
